@@ -1,0 +1,1935 @@
+<!-- Salon Beacon Roadmap / Created with Claude Designer / 2026 -->
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Salon Beacon — ０円から、光の向こうへ。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0:        #07080F;
+    --bg-1:        #0A0B14;
+    --bg-2:        #12141F;
+    --bg-3:        #161823;
+    --bg-4:        #1E2030;
+    --line:        rgba(255,255,255,0.07);
+    --line-strong: rgba(255,255,255,0.14);
+    --text:        #F5F5F7;
+    --text-dim:    #A1A1AA;
+    --text-dimmer: #6B6E7E;
+    --violet:      #7B61FF;
+    --violet-deep: #5B3EFF;
+    --cyan:        #00D9FF;
+    --cyan-soft:   #5BE9FF;
+    --warm-white:  #FFF2D4;
+    --danger:      #FF6B6B;
+    --success:     #4ADE80;
+    --grad:        linear-gradient(135deg, #7B61FF 0%, #00D9FF 100%);
+    --grad-v:      linear-gradient(180deg, #7B61FF 0%, #00D9FF 100%);
+    --serif:       "Noto Serif JP","EB Garamond", "Times New Roman", serif;
+    --sans:        "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --mono:        "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg-1);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(123,97,255,0.35); color: #fff; }
+
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .wrap-narrow {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  section { position: relative; }
+
+  /* ───────────── typography ───────────── */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan));
+  }
+  .eyebrow.left::before { display: none; }
+  .eyebrow.left::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--violet), transparent);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin: 0;
+  }
+  h2 {
+    font-size: clamp(28px, 4.2vw, 52px);
+    line-height: 1.25;
+    margin: 18px 0 22px;
+  }
+  h3 { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.4; }
+  p  { margin: 0 0 1em; }
+
+  .gradient-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.9;
+    color: var(--text-dim);
+    max-width: 720px;
+  }
+
+  /* ───────────── hero ───────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 80px 0 120px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123,97,255,0.18), transparent 60%),
+      radial-gradient(ellipse 90% 80% at 50% 100%, rgba(0,217,255,0.10), transparent 60%),
+      linear-gradient(180deg, #0B0C18 0%, #07080F 100%);
+  }
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-canvas canvas { width: 100%; height: 100%; display: block; }
+
+  .hero-beam {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, rgba(123,97,255,0.5) 18%, rgba(0,217,255,0.55) 60%, rgba(0,217,255,0) 100%);
+    filter: blur(0.5px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-beam::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    filter: blur(12px);
+    opacity: 0.6;
+  }
+
+  .hero-nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .brand-mark {
+    width: 22px; height: 22px;
+    position: relative;
+  }
+  .brand-mark::before, .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .brand-mark::before {
+    background: var(--grad);
+    filter: blur(6px);
+    opacity: 0.7;
+  }
+  .brand-mark::after {
+    background: var(--grad);
+    transform: scale(0.55);
+  }
+  .nav-meta { color: var(--text-dimmer); font-family: var(--mono); font-size: 11px; letter-spacing: 0.25em; }
+
+  .hero-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(48px, 9vw, 128px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 36px;
+    color: #fff;
+  }
+  .hero h1 .yen {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--cyan-soft);
+    text-shadow: 0 0 40px rgba(0,217,255,0.35);
+  }
+  .hero h1 .arrow {
+    display: inline-block;
+    width: clamp(48px, 8vw, 96px);
+    height: 1px;
+    background: var(--grad);
+    vertical-align: middle;
+    margin: 0 18px;
+    position: relative;
+    top: -0.18em;
+  }
+  .hero h1 .arrow::after {
+    content: "";
+    position: absolute;
+    right: -1px; top: -3px;
+    border-left: 7px solid var(--cyan);
+    border-top: 3.5px solid transparent;
+    border-bottom: 3.5px solid transparent;
+  }
+  .hero h1 .glow {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 28px rgba(0,217,255,0.35));
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(17px, 1.8vw, 22px);
+    line-height: 1.85;
+    color: var(--text);
+    max-width: 640px;
+    margin-bottom: 56px;
+  }
+  .hero-sub span.tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    border: 1px solid rgba(0,217,255,0.3);
+    padding: 2px 8px;
+    border-radius: 2px;
+    transform: translateY(-2px);
+    margin: 0 4px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+    margin-top: 40px;
+  }
+  .hero-meta > div {
+    flex: 1 1 200px;
+    padding: 0 24px;
+    border-right: 1px solid var(--line);
+  }
+  .hero-meta > div:first-child { padding-left: 0; }
+  .hero-meta > div:last-child { border-right: 0; padding-right: 0; }
+  .hero-meta .k {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    margin-bottom: 6px;
+  }
+  .hero-meta .v {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.34em;
+    color: var(--text-dimmer);
+    z-index: 3;
+  }
+  .scroll-cue .line {
+    width: 1px;
+    height: 56px;
+    background: linear-gradient(180deg, transparent, var(--cyan), transparent);
+    background-size: 1px 200%;
+    animation: cueFlow 2.6s linear infinite;
+  }
+  @keyframes cueFlow {
+    0% { background-position: 0 -100%; }
+    100% { background-position: 0 100%; }
+  }
+
+  /* ───────────── section header ───────────── */
+  .section {
+    padding: clamp(80px, 12vw, 160px) 0;
+    position: relative;
+  }
+  .section-header {
+    margin-bottom: 64px;
+    max-width: 820px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--text-dimmer);
+    margin-bottom: 18px;
+  }
+  .section-num em {
+    font-style: normal;
+    color: var(--cyan);
+    margin-right: 14px;
+  }
+
+  /* divider with stairs */
+  .stairs-divider {
+    height: 1px;
+    background: var(--line);
+    position: relative;
+    margin: 0 auto;
+    max-width: 1200px;
+  }
+
+  /* ───────────── stats / market grid ───────────── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .stat-card {
+    background: var(--bg-1);
+    padding: 56px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease;
+  }
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 0% 100%, rgba(123,97,255,0.08), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .stat-card:hover { background: var(--bg-2); }
+  .stat-card:hover::before { opacity: 1; }
+
+  .stat-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--text-dimmer);
+    margin-bottom: 24px;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(56px, 8vw, 104px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 16px;
+  }
+  .stat-unit {
+    font-family: var(--serif);
+    color: var(--text);
+    font-size: clamp(18px, 1.8vw, 22px);
+    margin-bottom: 12px;
+  }
+  .stat-note {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .blockquote {
+    border-left: 1px solid var(--line-strong);
+    padding: 8px 0 8px 28px;
+    margin: 64px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(17px, 1.7vw, 20px);
+    line-height: 2;
+    color: var(--text);
+    position: relative;
+  }
+  .blockquote::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--grad-v);
+  }
+  .blockquote strong {
+    font-weight: 500;
+    color: var(--cyan-soft);
+  }
+
+  /* ───────────── why us / 3-up cards ───────────── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .why-card {
+    background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+    border: 1px solid var(--line);
+    padding: 40px 36px 44px;
+    position: relative;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    overflow: hidden;
+  }
+  .why-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--grad);
+    opacity: 0.4;
+  }
+  .why-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(123,97,255,0.4);
+    box-shadow: 0 24px 60px -20px rgba(123,97,255,0.25);
+  }
+  .why-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-bottom: 28px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-1);
+  }
+  .why-icon svg { width: 20px; height: 20px; stroke: var(--cyan); fill: none; stroke-width: 1.4; }
+  .why-icon::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,217,255,0.25), transparent 70%);
+    z-index: -1;
+  }
+  .why-card h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .why-card p {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    line-height: 1.85;
+    margin: 0;
+  }
+  .why-num {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-dimmer);
+  }
+
+  /* ───────────── competitor table ───────────── */
+  .table-wrap {
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    background: var(--bg-2);
+  }
+  table.compete {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    min-width: 720px;
+  }
+  table.compete th,
+  table.compete td {
+    padding: 22px 24px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  table.compete thead th {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    font-weight: 400;
+    background: var(--bg-3);
+  }
+  table.compete tbody tr { transition: background 0.3s ease; }
+  table.compete tbody tr:hover { background: rgba(123,97,255,0.04); }
+  table.compete td { color: var(--text-dim); }
+  table.compete td.symbol { text-align: center; font-family: var(--mono); font-size: 16px; color: var(--text); }
+  table.compete td .o { color: var(--cyan); }
+  table.compete td .triangle { color: var(--text-dim); }
+  table.compete td .x { color: var(--danger); }
+  table.compete td .circle-strong { color: var(--cyan-soft); }
+  table.compete td .full { color: var(--cyan); font-weight: 700; }
+  table.compete .us td {
+    background: linear-gradient(90deg, rgba(123,97,255,0.10), rgba(0,217,255,0.05));
+    color: var(--text);
+  }
+  table.compete .us td:first-child {
+    font-family: var(--serif);
+    font-weight: 500;
+    color: var(--text);
+    position: relative;
+  }
+  table.compete .us td:first-child::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 2px;
+    background: var(--grad-v);
+  }
+  table.compete tbody tr:last-child td { border-bottom: 0; }
+
+  .position-callout {
+    margin-top: 36px;
+    padding: 32px 36px;
+    border: 1px solid rgba(0,217,255,0.2);
+    background:
+      linear-gradient(135deg, rgba(123,97,255,0.07), rgba(0,217,255,0.03));
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .position-callout strong {
+    font-weight: 500;
+    color: var(--cyan-soft);
+  }
+
+  /* ───────────── roadmap / timeline ───────────── */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+    margin-top: 40px;
+  }
+  .timeline-rail {
+    position: absolute;
+    left: 41px;
+    top: 24px;
+    bottom: 24px;
+    width: 1px;
+    background: linear-gradient(180deg,
+      rgba(123,97,255,0.5) 0%,
+      rgba(123,97,255,0.6) 30%,
+      rgba(0,217,255,0.6) 65%,
+      rgba(0,217,255,0.9) 90%,
+      rgba(255,255,255,0.9) 100%);
+  }
+  .timeline-rail::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    filter: blur(6px);
+    opacity: 0.6;
+  }
+
+  .phase {
+    position: relative;
+    padding-left: 110px;
+    margin-bottom: 64px;
+  }
+  .phase:last-child { margin-bottom: 0; }
+
+  .phase-badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 84px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--bg-1);
+    border: 1px solid var(--line-strong);
+    z-index: 2;
+  }
+  .phase-badge::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: var(--phase-glow, rgba(123,97,255,0.4));
+    filter: blur(14px);
+    z-index: -1;
+    opacity: 0.7;
+  }
+  .phase-badge::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid var(--phase-ring, rgba(123,97,255,0.5));
+  }
+  .phase-badge .num {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 28px;
+    color: var(--phase-color, var(--violet));
+    line-height: 1;
+  }
+  .phase-badge .num small {
+    font-family: var(--mono);
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    color: var(--text-dimmer);
+    margin-top: 4px;
+    text-align: center;
+  }
+
+  /* gradient progression on phases */
+  .phase[data-step="0"]   { --phase-color: #8C73FF; --phase-ring: rgba(140,115,255,0.5);  --phase-glow: rgba(140,115,255,0.35); }
+  .phase[data-step="1"]   { --phase-color: #9181FF; --phase-ring: rgba(145,129,255,0.5);  --phase-glow: rgba(145,129,255,0.35); }
+  .phase[data-step="2"]   { --phase-color: #8E92FF; --phase-ring: rgba(142,146,255,0.55); --phase-glow: rgba(142,146,255,0.35); }
+  .phase[data-step="3"]   { --phase-color: #6AB7FF; --phase-ring: rgba(106,183,255,0.55); --phase-glow: rgba(106,183,255,0.35); }
+  .phase[data-step="4"]   { --phase-color: #4FCFFF; --phase-ring: rgba(79,207,255,0.6);   --phase-glow: rgba(79,207,255,0.35); }
+  .phase[data-step="5"]   { --phase-color: #00D9FF; --phase-ring: rgba(0,217,255,0.7);    --phase-glow: rgba(0,217,255,0.4); }
+  .phase[data-step="6"]   { --phase-color: #6EEFFF; --phase-ring: rgba(110,239,255,0.7);  --phase-glow: rgba(110,239,255,0.45); }
+  .phase[data-step="7"]   { --phase-color: #FFFFFF; --phase-ring: rgba(255,255,255,0.7);  --phase-glow: rgba(200,235,255,0.55); }
+
+  .phase-card {
+    background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+    border: 1px solid var(--line);
+    padding: 36px 40px 40px;
+    position: relative;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+  }
+  .phase-card::before {
+    content: "";
+    position: absolute;
+    left: -28px; top: 36px;
+    width: 28px;
+    height: 1px;
+    background: var(--phase-ring, var(--line-strong));
+  }
+  .phase-card:hover {
+    border-color: rgba(0,217,255,0.25);
+    transform: translateY(-2px);
+  }
+  .phase-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .phase-meta .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--phase-color, var(--violet));
+    padding: 4px 10px;
+    border: 1px solid var(--phase-ring);
+    border-radius: 2px;
+  }
+  .phase-meta .period {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .phase h3 {
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.35;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .phase-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--cyan-soft);
+    border-left: 1px solid var(--line-strong);
+    padding-left: 18px;
+    margin: 0 0 28px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .phase-body { color: var(--text-dim); font-size: 14.5px; line-height: 1.9; }
+  .phase-body p { margin: 0 0 14px; }
+  .phase-body strong { color: var(--text); font-weight: 500; }
+
+  .track-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 6px 0 24px;
+  }
+  .track {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    padding: 22px 24px;
+  }
+  .track h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+  .track ul { margin: 0; padding: 0; list-style: none; }
+  .track li {
+    padding: 4px 0 4px 16px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .track li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 13px;
+    width: 6px; height: 1px;
+    background: var(--cyan);
+    opacity: 0.6;
+  }
+
+  .kpi-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+  .kpi-row .kpi {
+    flex: 1 1 0;
+    min-width: 140px;
+    padding-right: 24px;
+    margin-right: 24px;
+    border-right: 1px solid var(--line);
+  }
+  .kpi-row .kpi:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .kpi .lab {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    color: var(--text-dimmer);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .kpi .val {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .kpi .val em { font-style: normal; color: var(--cyan-soft); }
+
+  .inline-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 16px;
+    font-size: 14px;
+  }
+  .inline-table th, .inline-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px dashed var(--line);
+  }
+  .inline-table th {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    color: var(--text-dimmer);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .inline-table td { color: var(--text-dim); }
+  .inline-table td strong { color: var(--cyan-soft); font-weight: 500; }
+
+  .benchmark-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .benchmark-list .b {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+  }
+  .benchmark-list .b .nm {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .benchmark-list .b .ds {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ───────────── actions checklist ───────────── */
+  .checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 32px;
+  }
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    transition: background 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .check:hover { border-color: rgba(0,217,255,0.3); background: var(--bg-3); }
+  .check .box {
+    width: 20px; height: 20px;
+    border: 1px solid var(--line-strong);
+    flex-shrink: 0;
+    margin-top: 3px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .check.done .box {
+    background: var(--grad);
+    border-color: transparent;
+  }
+  .check.done .box::after {
+    content: "";
+    position: absolute;
+    left: 5px; top: 1px;
+    width: 6px; height: 11px;
+    border: solid #07080F;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .check .label {
+    color: var(--text);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .check.done .label {
+    color: var(--text-dim);
+    text-decoration: line-through;
+    text-decoration-color: rgba(255,255,255,0.15);
+  }
+  .check .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dimmer);
+    letter-spacing: 0.16em;
+    margin-right: 4px;
+  }
+
+  /* ───────────── risk table ───────────── */
+  table.risk {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    min-width: 720px;
+  }
+  table.risk thead th {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    font-weight: 400;
+    text-align: left;
+    background: var(--bg-3);
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.risk td {
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+  table.risk td:first-child {
+    font-family: var(--serif);
+    color: var(--text);
+    font-size: 15.5px;
+    width: 26%;
+  }
+  table.risk td:nth-child(2) { width: 14%; }
+  table.risk .severity {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .severity .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    box-shadow: 0 0 12px currentColor;
+  }
+  .sev-crit { color: var(--danger); }
+  .sev-high { color: #FFB770; }
+  .sev-med  { color: var(--cyan-soft); }
+  table.risk tbody tr:last-child td { border-bottom: 0; }
+
+  /* ───────────── KPI dashboard ───────────── */
+  .dash {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .dash > div {
+    background: var(--bg-2);
+    padding: 28px 24px;
+  }
+  .dash .head {
+    background: var(--bg-3);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-dimmer);
+    display: flex;
+    align-items: center;
+  }
+  .dash .head.label-row {
+    color: var(--cyan);
+  }
+  .dash .kpi-name {
+    font-family: var(--serif);
+    color: var(--text);
+    font-size: 16px;
+    background: var(--bg-3);
+  }
+  .dash .v {
+    font-family: var(--serif);
+    color: var(--text);
+    font-size: clamp(18px, 1.8vw, 22px);
+    line-height: 1.4;
+  }
+  .dash .v small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--text-dimmer);
+    margin-top: 4px;
+    font-style: normal;
+  }
+  .dash .v.future {
+    background: linear-gradient(135deg, rgba(123,97,255,0.10), rgba(0,217,255,0.05));
+    color: var(--cyan-soft);
+  }
+  .dash .v.now { color: var(--text-dim); }
+
+  /* ───────────── footer ───────────── */
+  .closing {
+    padding: clamp(120px, 16vw, 200px) 0 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 100%, rgba(0,217,255,0.16), transparent 60%),
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(123,97,255,0.12), transparent 60%),
+      var(--bg-1);
+  }
+  .closing .beacon {
+    width: 2px;
+    height: 200px;
+    margin: 0 auto 60px;
+    background: linear-gradient(180deg, transparent, var(--cyan));
+    position: relative;
+  }
+  .closing .beacon::after {
+    content: "";
+    position: absolute;
+    bottom: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 40px var(--cyan), 0 0 80px var(--cyan);
+  }
+  .closing h2 {
+    font-family: "EB Garamond", var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 80px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    background: linear-gradient(180deg, #fff 0%, #B7C8FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .closing .sub-jp {
+    font-family: var(--serif);
+    font-size: clamp(15px, 1.6vw, 19px);
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 80px;
+  }
+  .team-block {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 720px;
+    margin: 0 auto 64px;
+  }
+  .team-member {
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    padding: 28px 32px;
+    text-align: left;
+    transition: border-color 0.3s ease;
+  }
+  .team-member:hover { border-color: rgba(0,217,255,0.3); }
+  .team-member .role {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .team-member .nm {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .team-member .placeholder {
+    color: var(--text-dimmer);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+  .team-member .note {
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .meta-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding: 24px 0;
+    max-width: 1136px;
+    margin: 0 auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--text-dimmer);
+    text-transform: uppercase;
+  }
+
+  /* ───────────── scroll-in animations ───────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.delay-1 { transition-delay: 0.1s; }
+  .reveal.delay-2 { transition-delay: 0.2s; }
+  .reveal.delay-3 { transition-delay: 0.3s; }
+
+  /* ───────────── responsive ───────────── */
+  @media (max-width: 880px) {
+    .wrap, .wrap-narrow { padding: 0 22px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .benchmark-list { grid-template-columns: 1fr; }
+    .checks { grid-template-columns: 1fr; }
+    .team-block { grid-template-columns: 1fr; }
+    .dash {
+      grid-template-columns: 1fr 1fr;
+      font-size: 13px;
+    }
+    .dash .head:first-child { grid-column: 1 / -1; }
+    .dash .kpi-name { grid-column: 1 / -1; padding: 18px 24px 8px; }
+    .timeline-rail { left: 25px; }
+    .phase { padding-left: 78px; }
+    .phase-badge { width: 56px; height: 56px; }
+    .phase-badge .num { font-size: 18px; }
+    .phase-card { padding: 26px 22px 30px; }
+    .phase-card::before { left: -22px; }
+    .track-grid { grid-template-columns: 1fr; gap: 14px; }
+    .kpi-row .kpi { flex: 1 1 100%; margin: 0 0 14px; padding: 0 0 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .kpi-row .kpi:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+    .hero-meta > div { flex: 1 1 50%; padding: 12px 16px; border-right: 0; border-top: 1px solid var(--line); }
+    .hero-meta > div:first-child { border-top: 0; padding-left: 0; }
+    .hero h1 .arrow { margin: 0 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ───────────── HERO ───────────── -->
+<section class="hero" data-screen-label="01 Hero">
+  <div class="hero-canvas"><canvas id="particles"></canvas></div>
+  <div class="hero-beam" aria-hidden="true"></div>
+
+  <div class="wrap hero-nav">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <span>SALON&nbsp;·&nbsp;BEACON</span>
+    </div>
+    <div class="nav-meta">ROADMAP&nbsp;&nbsp;//&nbsp;&nbsp;v0.1&nbsp;&nbsp;//&nbsp;&nbsp;FOUNDERS&nbsp;DRAFT</div>
+  </div>
+
+  <div class="wrap hero-body">
+    <div class="eyebrow left">A 12-Month Stairway&nbsp;·&nbsp;東京 / 2026</div>
+    <h1>
+      <span class="yen">０円</span>から、<br />
+      <span class="glow">光の向こうへ。</span>
+    </h1>
+    <p class="hero-sub">
+      LINE特化SaaSで土台を作り、<span class="tag">3年後</span>にイマーシブ施設を立ち上げる。<br />
+      開発者2人、フルコミットで描く<span class="tag">12ヶ月</span>の階段。
+    </p>
+
+    <div class="hero-meta">
+      <div>
+        <div class="k">Phase</div>
+        <div class="v">Foundation → SaaS → Immersive</div>
+      </div>
+      <div>
+        <div class="k">Capital</div>
+        <div class="v">¥0 → 自己資金 → 公庫融資</div>
+      </div>
+      <div>
+        <div class="k">Team</div>
+        <div class="v">Developers × 2&nbsp;&nbsp;/ Full-commit</div>
+      </div>
+      <div>
+        <div class="k">Horizon</div>
+        <div class="v">M+12 月商¥100万 → Y+3 施設</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>SCROLL&nbsp;·&nbsp;DESCEND&nbsp;·&nbsp;ASCEND</span>
+    <span class="line"></span>
+  </div>
+</section>
+
+<!-- ───────────── 2. MARKET ───────────── -->
+<section class="section" data-screen-label="02 Market">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <div class="section-num"><em>02 / 09</em>MARKET&nbsp;OPPORTUNITY</div>
+      <div class="eyebrow left">なぜ今、このスタート地点なのか</div>
+      <h2>個人サロン市場に、<br /><span class="gradient-text">明確な空白</span>がある。</h2>
+    </div>
+
+    <div class="stat-grid reveal">
+      <div class="stat-card">
+        <div class="stat-tag">01&nbsp;·&nbsp;美容室</div>
+        <div class="stat-num">約25万</div>
+        <div class="stat-unit">店舗 / 全国</div>
+        <div class="stat-note">東京だけで約2万店舗。日本のサロン市場は世界でも特異な高密度。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-tag">02&nbsp;·&nbsp;整体・整骨</div>
+        <div class="stat-num">約14万</div>
+        <div class="stat-unit">店舗 / 接骨・整骨・整体</div>
+        <div class="stat-note">コンビニ（約5.6万）の2倍超。圧倒的多数が個人経営。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-tag">03&nbsp;·&nbsp;パーソナルジム</div>
+        <div class="stat-num">約5,000</div>
+        <div class="stat-unit">店舗 / 急成長セグメント</div>
+        <div class="stat-note">完全予約制が前提。DX余地が最も大きい新興市場。</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-tag">04&nbsp;·&nbsp;既存SaaS</div>
+        <div class="stat-num">¥5K–30K</div>
+        <div class="stat-unit">月額 / リザービア・STORES他</div>
+        <div class="stat-note">個人サロンには高すぎる。LINEは「通知」止まり。完結していない。</div>
+      </div>
+    </div>
+
+    <div class="blockquote reveal">
+      日本のサロン市場は <strong>個人経営の１人サロン</strong> が圧倒的多数。<br />
+      しかし既存予約SaaS（リザービア、STORES予約、Coubic）は <strong>LINE「通知」止まり</strong>。<br />
+      <strong>LINE公式アカウント内で予約が完結するSaaS</strong> は2026年現在、明確な空白がある。<br />
+      ここを「LINE LIFF × LINE Messaging API」フル統合で抜く。
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 3. WHY US ───────────── -->
+<section class="section" data-screen-label="03 Why Us">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <div class="section-num"><em>03 / 09</em>WHY&nbsp;US</div>
+      <div class="eyebrow left">私たちの戦略的優位性</div>
+      <h2>速さ・技術・順序。<br /><span class="gradient-text">3つの堀</span>で抜ける。</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">EDGE&nbsp;/&nbsp;01</div>
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 12h7l2-4 4 8 2-4h3" /></svg>
+        </div>
+        <h3>開発者2名フルコミット</h3>
+        <p>開発・運用・カスタマイズを完全内製。Claude Designer / Stitch でデザインも内製可能。意思決定から実装まで最短ルート。<strong style="color:var(--text);font-weight:500;">スピードが圧倒的差別化</strong>になる。</p>
+      </div>
+      <div class="why-card reveal delay-1">
+        <div class="why-num">EDGE&nbsp;/&nbsp;02</div>
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        </div>
+        <h3>LINEフル統合の技術投資</h3>
+        <p>LIFF（LINE Frontend Framework）で<strong style="color:var(--text);font-weight:500;">「アプリDL不要・ブラウザ遷移不要」</strong>の予約体験を実現。既存大手が後追いで真似しにくい技術的な堀。</p>
+      </div>
+      <div class="why-card reveal delay-2">
+        <div class="why-num">EDGE&nbsp;/&nbsp;03</div>
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>受託→SaaS の段階戦略</h3>
+        <p>最初の3社で課題を吸収 → テンプレ化 → SaaS化。<strong style="color:var(--text);font-weight:500;">リスクゼロで実需起点</strong>のプロダクト開発。机上のSaaSではなく、現場から逆算する。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 4. COMPETITORS ───────────── -->
+<section class="section" data-screen-label="04 Competitors">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <div class="section-num"><em>04 / 09</em>COMPETITIVE&nbsp;MAP</div>
+      <div class="eyebrow left">市場ポジショニング</div>
+      <h2>誰の真上でもなく、<br /><span class="gradient-text">誰も降りていない場所</span>に立つ。</h2>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="compete">
+        <thead>
+          <tr>
+            <th style="width:24%;">プレイヤー</th>
+            <th>月額価格</th>
+            <th>LINE連携</th>
+            <th>カルテ機能</th>
+            <th>我々との関係</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ホットペッパービューティー</td>
+            <td>¥3–10万</td>
+            <td class="symbol"><span class="x">✕</span></td>
+            <td class="symbol"><span class="triangle">△</span></td>
+            <td>集客チャネル、共存</td>
+          </tr>
+          <tr>
+            <td>リザービア</td>
+            <td>¥5,000〜</td>
+            <td class="symbol"><span class="triangle">△ 通知のみ</span></td>
+            <td class="symbol"><span class="o">○</span></td>
+            <td>直接競合（中規模店向け）</td>
+          </tr>
+          <tr>
+            <td>STORES予約</td>
+            <td>¥0〜（機能制限）</td>
+            <td class="symbol"><span class="triangle">△</span></td>
+            <td class="symbol"><span class="triangle">△</span></td>
+            <td>直接競合（低価格帯）</td>
+          </tr>
+          <tr>
+            <td>Coubic</td>
+            <td>¥0〜</td>
+            <td class="symbol"><span class="triangle">△</span></td>
+            <td class="symbol"><span class="x">✕</span></td>
+            <td>直接競合</td>
+          </tr>
+          <tr>
+            <td>L Message</td>
+            <td>¥10,000〜</td>
+            <td class="symbol"><span class="o">○ 配信特化</span></td>
+            <td class="symbol"><span class="x">✕</span></td>
+            <td>隣接領域</td>
+          </tr>
+          <tr class="us">
+            <td>我々のSaaS</td>
+            <td>¥980〜1,980</td>
+            <td class="symbol"><span class="full">◎ フル統合</span></td>
+            <td class="symbol"><span class="full">◎</span></td>
+            <td>個人サロン特化</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="position-callout reveal">
+      <strong>我々のポジショニング</strong>：<br />
+      「<strong>LINE完結 × 個人サロン特化 × 超低価格</strong>」で、月10予約までは無料、有料は <strong>月¥980 〜</strong> の三段プラン。月額3万円のSaaSを置き換えるのではなく、<em style="font-style:normal;color:var(--text-dim);">そもそもSaaSを諦めていた個人サロン</em>を起こす。
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 5. ROADMAP ───────────── -->
+<section class="section" data-screen-label="05 Roadmap">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <div class="section-num"><em>05 / 09</em>12-MONTH&nbsp;STAIRWAY</div>
+      <div class="eyebrow left">12ヶ月ロードマップ</div>
+      <h2>準備から、月商100万円、<br />そして<span class="gradient-text">光のある場所</span>まで。</h2>
+      <p class="lede">紫から青、青から白へ。フェーズが進むほどに光が強くなる。各カードに期間・KPI・成果物を明記。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-rail" aria-hidden="true"></div>
+
+      <!-- Phase 0 -->
+      <div class="phase reveal" data-step="0">
+        <div class="phase-badge">
+          <div class="num">0<small>PREP</small></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="tag">Phase 0 · 準備フェーズ</span>
+            <span class="period">Week 1–2</span>
+          </div>
+          <h3>事業ではなく、まず人間関係を守る土台を組む。</h3>
+          <p class="phase-tagline">最優先：友人起業は事業より人間関係で死ぬ確率が高い。最初に防御を固める。</p>
+          <div class="phase-body">
+            <div class="track-grid">
+              <div class="track">
+                <h4>// 法務・登記</h4>
+                <ul>
+                  <li>共同事業契約書（収益分配・知財帰属・脱退条件）</li>
+                  <li>個人事業主開業届を税務署に提出（無料・電子申請）</li>
+                  <li>プロダクト名・ドメイン取得（年間1,500円程度）</li>
+                </ul>
+              </div>
+              <div class="track">
+                <h4>// 基盤構築</h4>
+                <ul>
+                  <li>Supabase / Vercel / LINE Developers アカウント作成</li>
+                  <li>GitHub Organization / Notion・Linear で進行管理</li>
+                  <li>Instagram公式アカウント作成・コンセプト設計</li>
+                </ul>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><div class="lab">Deliverable</div><div class="val">契約書 / 開業届 / 開発環境 / SNS基盤</div></div>
+              <div class="kpi"><div class="lab">Spend</div><div class="val"><em>¥1,500</em>（ドメイン）<small>＊ それ以外は完全0円</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="phase reveal" data-step="1">
+        <div class="phase-badge">
+          <div class="num">1<small>MVP</small></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="tag">Phase 1 · MVPコア + テスト客探し</span>
+            <span class="period">Month 1</span>
+          </div>
+          <h3>動くものと、最初の3社を、同時に取りに行く。</h3>
+          <div class="phase-body">
+            <div class="track-grid">
+              <div class="track">
+                <h4>// 開発トラック（A）</h4>
+                <ul>
+                  <li>Week 1–2: 認証＋店舗管理（Supabase Auth + RLS）</li>
+                  <li>Week 3–4: LINE LIFFで予約画面、Supabaseでスロット管理</li>
+                </ul>
+              </div>
+              <div class="track">
+                <h4>// 営業トラック（B）</h4>
+                <ul>
+                  <li>知人・SNSでテスト導入候補を募集</li>
+                  <li>目標：5社と打ち合わせ、3社をテスト客として確保</li>
+                </ul>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><div class="lab">KPI · Product</div><div class="val"><em>MVP</em> プロトタイプ動作</div></div>
+              <div class="kpi"><div class="lab">KPI · GTM</div><div class="val">テスト客 <em>3社</em> 確保</div></div>
+              <div class="kpi"><div class="lab">KPI · Insight</div><div class="val">ヒアリング <em>3件</em> 完了</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase reveal" data-step="2">
+        <div class="phase-badge">
+          <div class="num">2<small>BETA</small></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="tag">Phase 2 · MVPβ完成 + 実運用開始</span>
+            <span class="period">Month 2–3</span>
+          </div>
+          <h3>「これがないと困る」と言わせる。それだけが目標。</h3>
+          <div class="phase-body">
+            <div class="track-grid">
+              <div class="track">
+                <h4>// 開発トラック</h4>
+                <ul>
+                  <li>カルテ機能（顧客メモ、施術履歴、写真添付）</li>
+                  <li>LINE通知（予約確認・リマインダー 24h前 / 1h前）</li>
+                  <li>管理画面（PC＋スマホ対応 / Claude Designer・Stitch で爆速）</li>
+                </ul>
+              </div>
+              <div class="track">
+                <h4>// 営業トラック</h4>
+                <ul>
+                  <li>テスト客3社に <strong>完全無料で導入</strong></li>
+                  <li>条件：事例公開OK・週次フィードバック必須</li>
+                  <li>Month 3末 → 1社から「これがないと困る」の言質</li>
+                </ul>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><div class="lab">KPI · Adoption</div><div class="val"><em>3社</em> 実運用中</div></div>
+              <div class="kpi"><div class="lab">KPI · Learning</div><div class="val">週次フィードバック取得</div></div>
+              <div class="kpi"><div class="lab">KPI · Content</div><div class="val">事例コンテンツ <em>3本</em></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase reveal" data-step="3">
+        <div class="phase-badge">
+          <div class="num">3<small>SALES</small></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="tag">Phase 3 · 有料受託案件の獲得</span>
+            <span class="period">Month 4–6</span>
+          </div>
+          <h3>事例を武器に、有料化のスイッチを入れる。</h3>
+          <div class="phase-body">
+            <table class="inline-table">
+              <thead>
+                <tr><th>指標</th><th>目標値</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>有料導入店舗</td><td><strong>5社</strong></td></tr>
+                <tr><td>単価</td><td>初期 ¥20万 + 月額 ¥3,000</td></tr>
+                <tr><td>Month 6 MRR</td><td><strong>¥15,000</strong></td></tr>
+                <tr><td>累計売上</td><td><strong>¥100–120万</strong></td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:18px;"><strong>営業を本格稼働：</strong></p>
+            <div class="track-grid">
+              <div class="track">
+                <h4>// チャネルA · リアル</h4>
+                <ul>
+                  <li>飛び込み訪問：1日10店舗 × 2人 = 週100店舗</li>
+                  <li>テスト3社の事例を持参 → 成約率3–5倍</li>
+                </ul>
+              </div>
+              <div class="track">
+                <h4>// チャネルB · SNS</h4>
+                <ul>
+                  <li>Instagram DM：1日30件 × 2人 = 週300件</li>
+                  <li>主軸：「LINE公式アカウント連携が無料で付く」</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase reveal" data-step="4">
+        <div class="phase-badge">
+          <div class="num">4<small>SAAS</small></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="tag">Phase 4 · SaaS化準備 + テンプレ運用</span>
+            <span class="period">Month 7–9</span>
+          </div>
+          <h3>3社の現場知を、誰でも使えるテンプレに畳む。</h3>
+          <div class="phase-body">
+            <div class="track-grid">
+              <div class="track">
+                <h4>// プロダクト</h4>
+                <ul>
+                  <li>マルチテナント対応（Supabase RLSで店舗別分離）</li>
+                  <li>セルフサインアップ・課金（Stripe導入）</li>
+                  <li>LP公開・SEO対策の初期実装</li>
+                </ul>
+              </div>
+              <div class="track">
+                <h4>// 料金プラン設計</h4>
+                <ul>
+                  <li><strong>Free</strong> ／ 月10予約まで</li>
+                  <li><strong>Light</strong> ／ ¥1,980</li>
+                  <li><strong>Pro</strong> ／ ¥3,980</li>
+                </ul>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><div class="lab">Month 9 · 累計</div><div class="val"><em>15</em> 店舗</div></div>
+              <div class="kpi"><div class="lab">Month 9 · MRR</div><div class="val"><em>¥30K–50K</em></div></div>
+              <div class="kpi"><div class="lab">Discipline</div><div class="val">新規受託を意図的に絞り、テンプレ化に集中</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 5 -->
+      <div class="phase reveal" data-step="5">
+        <div class="phase-badge">
+          <div class="num">5<small>LAUNCH</small></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="tag">Phase 5 · SaaS本格ローンチ &amp; 月商100万</span>
+            <span class="period">Month 10–12</span>
+          </div>
+          <h3>法人化トリガーを引く、最初の月へ。</h3>
+          <div class="phase-body">
+            <div class="track-grid">
+              <div class="track">
+                <h4>// 数値目標</h4>
+                <ul>
+                  <li>セルフサインアップ：月20件</li>
+                  <li>有料転換率：15%</li>
+                  <li>平均単価：¥2,500</li>
+                </ul>
+              </div>
+              <div class="track">
+                <h4>// マーケティング</h4>
+                <ul>
+                  <li>X / note で「サロンDX」コンテンツ週2本</li>
+                  <li>LINE公式運用代行業者と提携（紹介マージン）</li>
+                  <li>業界展示会への小規模出展</li>
+                </ul>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><div class="lab">Month 12 · MRR</div><div class="val"><em>¥100K–150K</em></div></div>
+              <div class="kpi"><div class="lab">Month 12 · 受託</div><div class="val">月 <em>¥80万</em></div></div>
+              <div class="kpi"><div class="lab">合計月商</div><div class="val"><em>¥100万超</em><small>法人化トリガー発動</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Year 2 -->
+      <div class="phase reveal" data-step="6">
+        <div class="phase-badge">
+          <div class="num">6<small>SCALE</small></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="tag">Year 2 · 法人化 &amp; スケール</span>
+            <span class="period">Month 13–24</span>
+          </div>
+          <h3>個人事業の殻を脱ぎ、業種を広げる。</h3>
+          <div class="phase-body">
+            <div class="track-grid">
+              <div class="track">
+                <h4>// 法人・組織</h4>
+                <ul>
+                  <li>合同会社設立（¥6万円 ／ 税理士契約）</li>
+                  <li>営業 +1名 / カスタマーサクセス +1名</li>
+                </ul>
+              </div>
+              <div class="track">
+                <h4>// 事業拡張</h4>
+                <ul>
+                  <li>業種拡張：飲食、教室系、ペット領域へ横展開</li>
+                  <li>キャッシュフロー黒字 + 自社資金 <strong>500万円</strong> 蓄積</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Year 3+ Immersive -->
+      <div class="phase reveal" data-step="7">
+        <div class="phase-badge">
+          <div class="num">∞<small>LIGHT</small></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-meta">
+            <span class="tag">Year 3+ · イマーシブ施設の構想実行</span>
+            <span class="period">Final Destination</span>
+          </div>
+          <h3>これが、最初から私たちが目指してきた場所。</h3>
+          <p class="phase-tagline">SaaSキャッシュフローを原資に、自己資金 + 創業補助金 + 日本政策金融公庫融資（最大¥7,200万）でスタート。</p>
+          <div class="phase-body">
+            <div class="track-grid">
+              <div class="track">
+                <h4>// 施設仕様</h4>
+                <ul>
+                  <li>立地：渋谷・新宿・池袋エリア</li>
+                  <li>面積：20–50坪の常設小型施設</li>
+                  <li>体験：センサー演出 / AR / 生成AI / 体験ストーリー</li>
+                </ul>
+              </div>
+              <div class="track">
+                <h4>// 戦略的整合性</h4>
+                <ul>
+                  <li>自社の予約SaaSがそのまま施設の予約基盤になる</li>
+                  <li>来場者データ → SaaS顧客解析 → 双方向フィードバック</li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin-top:24px; color:var(--text-dim);">参考ベンチマーク：</p>
+            <div class="benchmark-list">
+              <div class="b"><div class="nm">teamLab</div><div class="ds">世界展開済み、デジタルアート × 没入体験</div></div>
+              <div class="b"><div class="nm">Meow Wolf</div><div class="ds">評価額¥500億超、ナラティブ × アート</div></div>
+              <div class="b"><div class="nm">Sleep No More</div><div class="ds">イマーシブシアターの先駆者</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 6. ACTION ───────────── -->
+<section class="section" data-screen-label="06 Action">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <div class="section-num"><em>06 / 09</em>NEXT&nbsp;14&nbsp;DAYS</div>
+      <div class="eyebrow left">直近2週間でやること</div>
+      <h2>明日からの<span class="gradient-text">具体行動</span>。<br />タップしてチェック。</h2>
+    </div>
+
+    <div class="checks reveal">
+      <div class="check"><div class="box"></div><div class="label"><span class="num">01</span>共同事業契約書を作成（収益分配・知財・脱退ルール）</div></div>
+      <div class="check"><div class="box"></div><div class="label"><span class="num">02</span>個人事業主開業届を税務署に提出</div></div>
+      <div class="check"><div class="box"></div><div class="label"><span class="num">03</span>プロダクト名・ドメイン決定</div></div>
+      <div class="check"><div class="box"></div><div class="label"><span class="num">04</span>Supabase / Vercel / LINE Developers アカウント作成</div></div>
+      <div class="check"><div class="box"></div><div class="label"><span class="num">05</span>GitHub Organization 作成 / Notion・Linear で進行管理基盤構築</div></div>
+      <div class="check"><div class="box"></div><div class="label"><span class="num">06</span>Instagram公式アカウント作成・コンセプト設計</div></div>
+      <div class="check"><div class="box"></div><div class="label"><span class="num">07</span>テスト客候補リスト作成（知人・行きつけサロン10件をリスト化）</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 7. RISKS ───────────── -->
+<section class="section" data-screen-label="07 Risks">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <div class="section-num"><em>07 / 09</em>RISK&nbsp;MATRIX</div>
+      <div class="eyebrow left">主要リスクと対策</div>
+      <h2>計画は<span class="gradient-text">壊れる前提</span>で組む。</h2>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table class="risk">
+        <thead>
+          <tr>
+            <th>リスク</th>
+            <th>影響度</th>
+            <th>対策</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>友人関係の悪化</td>
+            <td><span class="severity sev-crit"><span class="dot" style="background:var(--danger)"></span>致命的</span></td>
+            <td>Phase 0 で共同事業契約書を必ず締結。収益分配・知財・脱退条件を明文化。</td>
+          </tr>
+          <tr>
+            <td>テスト客が見つからない</td>
+            <td><span class="severity sev-high"><span class="dot" style="background:#FFB770"></span>高</span></td>
+            <td>Phase 1 で3チャネル並行：紹介・飛び込み・IG DM。5社打診 → 3社確保が目標ライン。</td>
+          </tr>
+          <tr>
+            <td>LINE API 仕様変更</td>
+            <td><span class="severity sev-med"><span class="dot" style="background:var(--cyan-soft)"></span>中</span></td>
+            <td>LIFF / Messaging API の抽象化レイヤーを設計初期から導入。差し替え可能に。</td>
+          </tr>
+          <tr>
+            <td>受託に追われ SaaS化が進まない</td>
+            <td><span class="severity sev-high"><span class="dot" style="background:#FFB770"></span>高</span></td>
+            <td>Month 7 で意図的に新規受託を絞り、テンプレ化に集中。週1で進捗を可視化。</td>
+          </tr>
+          <tr>
+            <td>キャッシュ枯渇</td>
+            <td><span class="severity sev-med"><span class="dot" style="background:var(--cyan-soft)"></span>中</span></td>
+            <td>各自の生活費 <strong style="color:var(--text);font-weight:500;">6ヶ月分</strong> を起業前に確保。共同口座に予備費。</td>
+          </tr>
+          <tr>
+            <td>大手の価格追従</td>
+            <td><span class="severity sev-med"><span class="dot" style="background:var(--cyan-soft)"></span>中</span></td>
+            <td>「LINE完結」を堀に、機能で差別化（カルテ・AI連携・カスタマイズ速度）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 8. KPI DASHBOARD ───────────── -->
+<section class="section" data-screen-label="08 Dashboard">
+  <div class="wrap">
+    <div class="section-header reveal">
+      <div class="section-num"><em>08 / 09</em>KPI&nbsp;DASHBOARD</div>
+      <div class="eyebrow left">数値ダッシュボード</div>
+      <h2>3 / 6 / 12 ヶ月の<br /><span class="gradient-text">到達点</span>を握る。</h2>
+    </div>
+
+    <div class="dash reveal">
+      <div class="head">KPI</div>
+      <div class="head label-row">Month 3</div>
+      <div class="head label-row">Month 6</div>
+      <div class="head label-row">Month 12</div>
+
+      <div class="kpi-name">導入店舗数</div>
+      <div class="v now">3<small>無料テスト</small></div>
+      <div class="v">5<small>有料</small></div>
+      <div class="v future">30+<small>SaaS含む</small></div>
+
+      <div class="kpi-name">MRR</div>
+      <div class="v now">¥0</div>
+      <div class="v">¥15,000</div>
+      <div class="v future">¥150,000</div>
+
+      <div class="kpi-name">月商（受託含む）</div>
+      <div class="v now">¥0</div>
+      <div class="v">¥30万</div>
+      <div class="v future">¥100万</div>
+
+      <div class="kpi-name">プロダクト機能</div>
+      <div class="v now">MVPβ</div>
+      <div class="v">カルテ・通知完備</div>
+      <div class="v future">マルチテナントSaaS</div>
+
+      <div class="kpi-name">法人化</div>
+      <div class="v now">個人事業主</div>
+      <div class="v">個人事業主</div>
+      <div class="v future">トリガー発動</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 9. CLOSING ───────────── -->
+<section class="closing" data-screen-label="09 Closing">
+  <div class="beacon" aria-hidden="true"></div>
+  <div class="wrap-narrow">
+    <div class="section-num reveal" style="text-align:center;"><em>09 / 09</em>CLOSING</div>
+    <h2 class="reveal">Build the foundation today.<br />Open the world tomorrow.</h2>
+    <div class="sub-jp reveal">土台は今日作る。世界は明日ひらく。</div>
+
+    <div class="team-block reveal">
+      <div class="team-member">
+        <div class="role">Co-Founder · A</div>
+        <div class="nm placeholder">Your Name Here</div>
+        <div class="note">Product / Engineering / —</div>
+      </div>
+      <div class="team-member">
+        <div class="role">Co-Founder · B</div>
+        <div class="nm placeholder">Your Name Here</div>
+        <div class="note">Growth / Engineering / —</div>
+      </div>
+    </div>
+
+    <div class="meta-footer">
+      <span>SALON · BEACON · ROADMAP</span>
+      <span id="footdate">Last Updated · —</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ───────── current date in footer ─────────
+  (function(){
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2,'0');
+    const stamp = d.getFullYear() + '.' + pad(d.getMonth()+1) + '.' + pad(d.getDate());
+    document.getElementById('footdate').textContent = 'LAST UPDATED · ' + stamp;
+  })();
+
+  // ───────── reveal on scroll ─────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ───────── checklist toggles ─────────
+  document.querySelectorAll('.check').forEach(c => {
+    c.addEventListener('click', () => c.classList.toggle('done'));
+  });
+
+  // ───────── hero particles ─────────
+  (function(){
+    const canvas = document.getElementById('particles');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize(){
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = rect.width; h = rect.height;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const COUNT = 90;
+    const particles = [];
+    function spawn(initial){
+      return {
+        x: Math.random() * w,
+        y: initial ? Math.random() * h : -10,
+        r: Math.random() * 1.4 + 0.3,
+        vy: Math.random() * 0.4 + 0.18,
+        vx: (Math.random() - 0.5) * 0.08,
+        a: Math.random() * 0.6 + 0.2,
+        hue: Math.random() < 0.5 ? 'v' : 'c',
+        twinkle: Math.random() * Math.PI * 2
+      };
+    }
+    for (let i = 0; i < COUNT; i++) particles.push(spawn(true));
+
+    let raf;
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      for (let p of particles){
+        p.y += p.vy;
+        p.x += p.vx;
+        p.twinkle += 0.03;
+        const tw = 0.6 + Math.sin(p.twinkle) * 0.4;
+        const color = p.hue === 'v'
+          ? 'rgba(155, 130, 255,'
+          : 'rgba(100, 230, 255,';
+        ctx.beginPath();
+        const r = p.r * (1 + tw * 0.3);
+        ctx.arc(p.x, p.y, r, 0, Math.PI*2);
+        ctx.fillStyle = color + (p.a * tw).toFixed(3) + ')';
+        ctx.shadowColor = p.hue === 'v' ? '#9B82FF' : '#64E6FF';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        if (p.y > h + 4 || p.x < -10 || p.x > w + 10){
+          Object.assign(p, spawn(false));
+          p.x = Math.random() * w;
+        }
+      }
+      ctx.shadowBlur = 0;
+      raf = requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+</script>
+
+</body>
+</html>
